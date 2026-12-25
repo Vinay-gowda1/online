@@ -1,0 +1,12 @@
+{
+  "name": "online-retail-fraud-dashboard",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Project 15 (Semester III) — Interactive Online Retail Fraud & Anomaly Analysis static web dashboard. Zero external runtime dependencies.",
+  "scripts": {
+    "dev": "py -m http.server 8000",
+    "check": "node --check js/projectData.js && node --check js/sampleData.js && node --check js/csvEngine.js && node --check js/anomalyEngine.js && node --check js/charts.js && node --check js/app.js",
+    "build": "node -e \"console.log('Static site: no compilation step needed. All files in this folder are ready for Vercel static hosting.')\""
+  }
+}
