@@ -1,5 +1,8 @@
 # Online Retail Fraud & Anomaly Analysis — Project 15 (Semester III)
 
+**Live Demo:** https://onlineshop001.vercel.app  
+**GitHub Repository:** https://github.com/Vinay-gowda1/online
+
 An interactive, responsive web dashboard built from **`Online_Retail_Fraud_Anomaly_Analysis_Presentation_Updated.pptx`**. It presents the project overview, team roles, 5-step workflow, dataset schema, roadmap, and a live client-side anomaly review dashboard that works with both clearly labeled **demo data** and your own uploaded **project CSV**.
 
 > **Important:** An anomaly is a warning sign, **not** proof of fraud. All flagged records require human review.
