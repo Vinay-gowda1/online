@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Retail Fraud &amp; Anomaly Analysis — Project 15 (Semester III)</title>
+  <meta name="description" content="Interactive Semester III academic project dashboard for Online Retail Fraud and Anomaly Analysis. Transparent rule-based and statistical outlier checks with CSV upload support." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1f3d'/%3E%3Cpath d='M7 22l5-6 4 3 9-10' fill='none' stroke='%2360a5fa' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='25' cy='9' r='2.5' fill='%23f43f5e'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <span class="brand-chip">Project 15 • Sem III</span>
+        <h1 class="brand-title">Online Retail Fraud &amp; Anomaly Analysis</h1>
+        <p class="brand-sub">Finding unusual patterns in online transactions</p>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Project Overview</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="workflow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.6 8.6 15.4 15.4"/><circle cx="18" cy="6" r="3"/><path d="M9 6h6"/></svg>
+          <span>Analysis Workflow</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="dataset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <span>Dataset &amp; Schema</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="findings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+          <span>Findings &amp; Roadmap</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="assumptions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Assumptions &amp; Sources</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <strong>Transaction Signals</strong>
+        <span>All flagged rows require human review.</span>
+        <div class="sidebar-signals">
+          <span class="sig-dot normal">Normal</span>
+          <span class="sig-dot unusual">Unusual</span>
+          <span class="sig-dot review">Review</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-controls="sidebar" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <p class="topbar-title" id="topbar-title">Interactive Anomaly Dashboard</p>
+            <p class="topbar-sub" id="topbar-sub">Project 15 • Semester III • 4-Member Team</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="source-pill" id="dataset-badge" title="Indicates whether charts reflect synthetic sample rows or your uploaded CSV">DEMO / SAMPLE DATA</span>
+          <button type="button" class="btn btn-primary btn-sm" id="topbar-upload-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload Project CSV
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content" tabindex="-1">
+        <!-- Persistent plain-language warning banner from PPTX Slide 4 (footer 03) -->
+        <div class="warning-banner" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>
+            <strong>Important: an anomaly is a warning sign, not proof of fraud.</strong>
+            This dashboard highlights unusual patterns using transparent rules and statistical checks so a human reviewer can investigate further.
+          </div>
+        </div>
+
+        <!-- ======================= VIEW 1: DASHBOARD ======================= -->
+        <section id="view-dashboard" class="view-section active" aria-labelledby="dashboard-hero-heading">
+          <div class="hero-strip">
+            <div>
+              <h2 id="dashboard-hero-heading">Online Retail Fraud &amp; Anomaly Analysis</h2>
+              <p id="hero-dataset-note">
+                Currently showing <strong>120 synthetic demo rows</strong> modeled on the UCI Online Retail schema. These numbers are illustrative examples — not measured project findings. Upload your real project CSV to run local browser analysis.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-light" id="hero-upload-btn">Replace with Project CSV</button>
+              <button type="button" class="btn btn-light" id="download-sample-btn">Download Sample CSV</button>
+            </div>
+          </div>
+
+          <!-- 6 KPI Metric Cards -->
+          <div class="kpi-grid" id="kpi-grid" aria-live="polite"></div>
+
+          <!-- Filters & Adjustable Rule Thresholds -->
+          <div class="filter-bar" aria-label="Dashboard filters">
+            <div class="filter-row">
+              <div class="field-group">
+                <label for="filter-search">Search (Invoice, Product, Customer, Country)</label>
+                <input id="filter-search" class="input" type="search" placeholder="e.g. C536802, cakestand, 17850..." />
+              </div>
+
+              <div class="field-group">
+                <label for="filter-signal">Signal Level</label>
+                <select id="filter-signal" class="select">
+                  <option value="All">All Signals</option>
+                  <option value="Normal">Normal</option>
+                  <option value="Unusual">Unusual</option>
+                  <option value="Review">Review</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="filter-country">Country</label>
+                <select id="filter-country" class="select">
+                  <option value="All">All Countries</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label for="filter-rule">Anomaly Reason</label>
+                <select id="filter-rule" class="select">
+                  <option value="All">All Rules</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn" id="toggle-thresholds-btn" aria-expanded="false" aria-controls="thresholds-panel">
+                Tune Thresholds
+              </button>
+
+              <button type="button" class="btn btn-ghost" id="reset-filters-btn">Reset</button>
+            </div>
+
+            <div class="thresholds-panel" id="thresholds-panel">
+              <p class="card-subtitle" style="margin-bottom:10px">
+                Adjust these transparent example parameters to see live how outlier flags respond. These are exploratory defaults — not calibrated fraud thresholds.
+              </p>
+              <div class="threshold-grid">
+                <div>
+                  <div class="range-label">Tukey IQR Multiplier (k) <span id="val-iqr">1.5</span></div>
+                  <input type="range" id="param-iqr" min="1.0" max="4.0" step="0.1" value="1.5" />
+                </div>
+                <div>
+                  <div class="range-label">Log Value Z-Score Cutoff <span id="val-zscore">2.3</span></div>
+                  <input type="range" id="param-zscore" min="1.5" max="4.0" step="0.1" value="2.3" />
+                </div>
+                <div>
+                  <div class="range-label">Same-Day Burst Invoices <span id="val-burst">3</span></div>
+                  <input type="range" id="param-burst" min="2" max="10" step="1" value="3" />
+                </div>
+                <div>
+                  <div class="range-label">Review Score Cutoff <span id="val-review">55</span></div>
+                  <input type="range" id="param-review" min="35" max="85" step="5" value="55" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Charts Row -->
+          <div class="grid-chart-asym">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Signal Distribution</h3>
+                  <p class="card-subtitle">Click a slice or legend item to filter the dashboard</p>
+                </div>
+                <span class="badge badge-muted" id="chart-tag-1">Demo Data</span>
+              </div>
+              <div id="chart-donut"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Monthly Volume &amp; Flagged Rows</h3>
+                  <p class="card-subtitle">Hover bars to inspect totals, flagged counts, and gross value</p>
+                </div>
+                <span class="badge badge-muted" id="chart-tag-2">Demo Data</span>
+              </div>
+              <div id="chart-monthly"></div>
+            </article>
+          </div>
+
+          <!-- Secondary Charts Row -->
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Top Countries by Row Count</h3>
+                  <p class="card-subtitle">Red segment shows share flagged as Unusual or Review</p>
+                </div>
+              </div>
+              <div id="chart-countries"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Quantity vs. Unit Price Outliers</h3>
+                  <p class="card-subtitle">Log-scaled view — click any dot for a plain-language explanation</p>
+                </div>
+              </div>
+              <div id="chart-scatter"></div>
+            </article>
+          </div>
+
+          <!-- Insights Row -->
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Hourly Activity Pattern</h3>
+                  <p class="card-subtitle">Amber shading marks the off-hours review window (22:00–06:00)</p>
+                </div>
+              </div>
+              <div id="chart-hourly"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Triggered Anomaly Rules</h3>
+                  <p class="card-subtitle">Click any rule bar to filter matching transactions below</p>
+                </div>
+              </div>
+              <div id="chart-rules"></div>
+            </article>
+          </div>
+
+          <!-- Transaction Review Table -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Transaction Review Table</h3>
+                <p class="card-subtitle">Click any row to open its plain-language explanation and record a local review decision.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-sm" id="export-flagged-btn">Export Flagged CSV</button>
+                <button type="button" class="btn btn-sm" id="export-filtered-btn">Export Filtered CSV</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table aria-label="Transactions and anomaly signals">
+                <thead>
+                  <tr>
+                    <th class="sortable" data-sort="InvoiceNo">Invoice</th>
+                    <th class="sortable" data-sort="InvoiceDate">Date</th>
+                    <th>Product</th>
+                    <th class="sortable num-col" data-sort="Quantity">Qty</th>
+                    <th class="sortable num-col" data-sort="UnitPrice">Unit Price</th>
+                    <th class="sortable num-col" data-sort="TotalValue">Total</th>
+                    <th>Country</th>
+                    <th class="sortable num-col" data-sort="AnomalyScore">Score</th>
+                    <th>Signal &amp; Reasons</th>
+                    <th>Review Status</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-table-body"></tbody>
+              </table>
+            </div>
+
+            <div class="table-footer">
+              <span id="table-summary-text">Showing 0 rows</span>
+              <div class="pagination" id="table-pagination"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ======================= VIEW 2: PROJECT OVERVIEW ======================= -->
+        <section id="view-overview" class="view-section" aria-labelledby="overview-heading">
+          <div class="section-header">
+            <h2 id="overview-heading">Project Overview</h2>
+            <p>Core project context, team members, and scope sourced directly from the Semester III presentation.</p>
+          </div>
+
+          <div class="grid-2" id="problem-solution-grid"></div>
+
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">What Is Our Project About?</h3>
+                <p class="card-subtitle">Source: Slide 4 (footer 03) — Three core pillars of online retail transaction analysis</p>
+              </div>
+            </div>
+            <div class="grid-3" id="scope-grid" style="margin-bottom:0"></div>
+          </article>
+
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Meet Our 4-Member Team &amp; Division of Work</h3>
+                <p class="card-subtitle" id="speaking-note"></p>
+              </div>
+              <span class="badge badge-info">Source: Slides 2 &amp; 8</span>
+            </div>
+            <div class="grid-4" id="team-grid" style="margin-bottom:0"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Presentation Traceability Matrix</h3>
+                <p class="card-subtitle">How each slide of <code>Online_Retail_Fraud_Anomaly_Analysis_Presentation_Updated.pptx</code> maps into this website</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Presentation Slide</th>
+                    <th>Key Content Used</th>
+                    <th>Website Section</th>
+                  </tr>
+                </thead>
+                <tbody id="traceability-tbody"></tbody>
+              </table>
+            </div>
+            <p class="card-subtitle mt-12">
+              * Note: In the original PPTX footer numbering, both the Team Introduction slide and the Problem Statement slide are labeled <code>02</code>.
+            </p>
+          </article>
+        </section>
+
+        <!-- ======================= VIEW 3: WORKFLOW ======================= -->
+        <section id="view-workflow" class="view-section" aria-labelledby="workflow-heading">
+          <div class="section-header">
+            <h2 id="workflow-heading">Analysis Workflow &amp; Methods</h2>
+            <p>Five-stage Semester III pipeline from Slide 6 (footer 05), Python toolchain from Slide 7 (footer 06), and exact client-side rules running in this dashboard.</p>
+          </div>
+
+          <div class="pipeline-strip" id="pipeline-strip"></div>
+
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Detailed Stage Breakdown</h3>
+                <p class="card-subtitle">Semester III focus: sourcing • cleaning • validation • profiling • exploratory analysis</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th>Presentation Plan</th>
+                    <th>Implemented in This Website</th>
+                    <th>Phase</th>
+                  </tr>
+                </thead>
+                <tbody id="workflow-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Anomaly Scoring Rules &amp; Outlier Checks</h3>
+                <p class="card-subtitle">Transparent 0–100 scoring system: Normal (0–24), Unusual (25–54), Review (55–100). Adjust thresholds directly inside the Dashboard.</p>
+              </div>
+              <span class="badge badge-info">Real Client-Side Logic</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rule / Method</th>
+                    <th>Category</th>
+                    <th>Base Weight</th>
+                    <th>Plain-Language Condition</th>
+                  </tr>
+                </thead>
+                <tbody id="rules-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Tools &amp; Technologies (Semester III)</h3>
+                  <p class="card-subtitle">Source: Slide 7 (footer 06)</p>
+                </div>
+              </div>
+              <div class="grid-2" id="tools-grid" style="margin-bottom:0"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Windows Python Setup Commands</h3>
+                  <p class="card-subtitle">Run inside VS Code terminal — exact reference commands from Slide 7 (footer 06)</p>
+                </div>
+              </div>
+              <div class="code-block">
+                <button type="button" class="copy-btn" data-copy-target="win-cmd-pre">Copy</button>
+                <pre id="win-cmd-pre"></pre>
+              </div>
+              <p class="card-subtitle mt-12">Then create <code>analysis.ipynb</code> (or <code>analysis.py</code>) and load your CSV with Pandas.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ======================= VIEW 4: DATASET & SCHEMA ======================= -->
+        <section id="view-dataset" class="view-section" aria-labelledby="dataset-heading">
+          <div class="section-header">
+            <h2 id="dataset-heading">Dataset, CSV Upload &amp; Schema</h2>
+            <p>Replace the synthetic demo dataset with your project CSV (for example, from UCI Machine Learning Repository). Everything is parsed locally in your browser — nothing is uploaded to any server.</p>
+          </div>
+
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Upload &amp; Preview Project CSV</h3>
+                <p class="card-subtitle">Supports standard UCI Online Retail CSVs or custom online retail transaction CSVs (max 15,000 rows processed in browser for smooth performance).</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button type="button" class="btn btn-sm" id="dataset-download-sample">Download Sample CSV</button>
+                <button type="button" class="btn btn-sm" id="use-demo-btn">Reset to Demo Data</button>
+              </div>
+            </div>
+
+            <div class="dropzone" id="csv-dropzone" tabindex="0" role="button" aria-label="Upload CSV file by clicking or dragging and dropping">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1D4ED8" stroke-width="1.8" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <h4>Drop your project CSV file here, or click to browse</h4>
+              <p>Accepted format: <code>.csv</code> with header row • 100% private client-side parsing</p>
+              <span class="btn btn-primary btn-sm">Choose CSV File</span>
+              <input type="file" id="csv-file-input" accept=".csv,text/csv" class="visually-hidden" />
+            </div>
+
+            <div id="csv-status-area"></div>
+
+            <!-- Column mapping & preview panel (appears once a CSV file is chosen) -->
+            <div id="csv-mapping-area" style="display:none;margin-top:16px">
+              <h4 style="margin:0 0 6px;color:var(--navy)">1. Map Your CSV Columns</h4>
+              <p class="card-subtitle" style="margin-bottom:12px">Auto-matched columns are pre-selected. Adjust any dropdown if your CSV uses different header names.</p>
+              <div class="mapping-grid" id="mapping-grid"></div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+                <button type="button" class="btn btn-primary" id="apply-csv-btn">Validate &amp; Run Local Analysis</button>
+                <button type="button" class="btn" id="cancel-csv-btn">Cancel</button>
+              </div>
+
+              <h4 style="margin:0 0 6px;color:var(--navy)">2. Raw File Preview (First 8 Rows)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead id="csv-preview-head"></thead>
+                  <tbody id="csv-preview-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </article>
+
+          <!-- Live Data Quality Profile -->
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Live Data Quality Profile (Active Dataset)</h3>
+                <p class="card-subtitle" id="dq-source-subtitle"></p>
+              </div>
+              <span class="badge badge-muted" id="dq-badge">Demo Data</span>
+            </div>
+            <div class="grid-4" id="dq-summary-grid"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Column</th>
+                    <th class="num-col">Missing / Invalid Rows</th>
+                    <th class="num-col">% of Active Rows</th>
+                    <th>Recommended Cleaning Action</th>
+                  </tr>
+                </thead>
+                <tbody id="dq-cols-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Schema Data Dictionary -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Dataset Schema &amp; Field Dictionary</h3>
+                <p class="card-subtitle">Distinguishes fields specified on Slide 5 (footer 04) from UCI conventions and derived dashboard fields.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Column Name</th>
+                    <th>Presentation Label</th>
+                    <th>Type</th>
+                    <th>Origin</th>
+                    <th>Description &amp; Analytical Use</th>
+                  </tr>
+                </thead>
+                <tbody id="schema-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ======================= VIEW 5: FINDINGS & ROADMAP ======================= -->
+        <section id="view-findings" class="view-section" aria-labelledby="findings-heading">
+          <div class="section-header">
+            <h2 id="findings-heading">Findings, Expected Outcomes &amp; Roadmap</h2>
+            <p>Strictly separates presentation facts from live illustrative calculations on the currently loaded dataset.</p>
+          </div>
+
+          <article class="card mb-16">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Observed Patterns in Active Dataset</h3>
+                <p class="card-subtitle" id="findings-source-note"></p>
+              </div>
+              <span class="badge badge-muted" id="findings-badge">Illustrative Demo Data</span>
+            </div>
+            <div class="grid-3" id="live-findings-grid" style="margin-bottom:0"></div>
+          </article>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Initial Analytical Questions</h3>
+                  <p class="card-subtitle">Guided exploratory questions aligned with Semester III deliverables</p>
+                </div>
+              </div>
+              <div id="questions-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">By the End of Semester III</h3>
+                  <p class="card-subtitle">Exact expected outcomes from Slide 9 (footer 08)</p>
+                </div>
+              </div>
+              <ul class="clean-list" id="outcomes-list"></ul>
+              <div class="status-msg success" style="margin-top:14px">
+                <strong>Presentation Fact Check:</strong> The attached PPTX does not contain measured fraud rates, dataset row counts, or trained ML metrics. Upload your cleaned project CSV in <em>Dataset &amp; Schema</em> to populate measured exploratory summaries here.
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Multi-Semester Future Roadmap</h3>
+                <p class="card-subtitle">Source: Slide 9 (footer 08) — Progression from Semester III foundation to Semester VI cloud deployment</p>
+              </div>
+            </div>
+            <div class="grid-4" id="roadmap-grid" style="margin-bottom:0"></div>
+          </article>
+        </section>
+
+        <!-- ======================= VIEW 6: ASSUMPTIONS & SOURCES ======================= -->
+        <section id="view-assumptions" class="view-section" aria-labelledby="assumptions-heading">
+          <div class="section-header">
+            <h2 id="assumptions-heading">Assumptions, Limitations &amp; Review Guide</h2>
+            <p>Full transparency for academic review, viva questions, and future deployment.</p>
+          </div>
+
+          <div class="grid-2" id="assumptions-grid"></div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Hosting &amp; Privacy Architecture</h3>
+                <p class="card-subtitle">Built for free static hosting on Vercel with zero paid services or secrets.</p>
+              </div>
+            </div>
+            <ul class="clean-list">
+              <li><strong>Static Frontend Only:</strong> Pure HTML5, CSS3, and modular ES6 JavaScript — zero external runtime dependencies or backend database required.</li>
+              <li><strong>No Secrets Exposed:</strong> No API keys, tokens, or `.env` credentials exist anywhere in the codebase.</li>
+              <li><strong>Local Data Privacy:</strong> Uploaded CSV files are read strictly in browser memory using the FileReader API and are never transmitted over the network.</li>
+              <li><strong>Safe Academic Framing:</strong> Every screen labels synthetic rows as demo data and emphasizes that anomalies require human verification — not accusations of confirmed fraud.</li>
+            </ul>
+          </article>
+        </section>
+
+        <footer class="page-footer">
+          <span>Project 15 • Semester III — Online Retail Fraud &amp; Anomaly Analysis</span>
+          <span>Team: Vignesh, Santosh, Darshan &amp; Vinay • Reference: <code>Online_Retail_Fraud_Anomaly_Analysis_Presentation_Updated.pptx</code></span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Slide-over Plain-Language Transaction Inspection Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3 id="drawer-title">Transaction Inspection</h3>
+        <button type="button" class="btn btn-sm" id="drawer-close-btn" aria-label="Close inspection drawer">Close ✕</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Helpful notice if opened directly via file:// instead of a local server -->
+  <script>
+    if (window.location.protocol === 'file:') {
+      document.addEventListener('DOMContentLoaded', function () {
+        var main = document.getElementById('main-content');
+        if (main) {
+          var notice = document.createElement('div');
+          notice.className = 'status-msg error';
+          notice.style.marginBottom = '16px';
+          notice.innerHTML = '<strong>Opened via file:// — ES modules require a local HTTP server.</strong> Run <code>py -m http.server 8000</code> inside this project folder and open <code>http://localhost:8000</code>, or use VS Code Live Server.';
+          main.prepend(notice);
+        }
+      });
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
