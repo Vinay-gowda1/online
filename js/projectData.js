@@ -33,39 +33,29 @@ export const PROJECT_META = {
 export const TEAM_MEMBERS = [
   {
     number: '01',
-    name: 'Vignesh',
-    title: 'Project Team Leader',
-    memberLabel: 'Member 1',
-    workArea: 'Problem & data sourcing',
-    responsibilities:
-      'Explain the problem, objectives, stakeholders, and dataset source.',
-    source: 'Slide 2 (footer 02) & Slide 8 (footer 07)',
-  },
-  {
-    number: '02',
     name: 'Santosh',
     title: 'Project Team Member',
-    memberLabel: 'Member 2',
+    memberLabel: 'Member 1',
     workArea: 'Data preparation',
     responsibilities:
       'Download, load, clean, validate, and merge the dataset.',
     source: 'Slide 2 (footer 02) & Slide 8 (footer 07)',
   },
   {
-    number: '03',
+    number: '02',
     name: 'Darshan',
     title: 'Project Team Member',
-    memberLabel: 'Member 3',
+    memberLabel: 'Member 2',
     workArea: 'Exploratory analysis',
     responsibilities:
       'Profile the data, calculate summaries, and create charts.',
     source: 'Slide 2 (footer 02) & Slide 8 (footer 07)',
   },
   {
-    number: '04',
+    number: '03',
     name: 'Vinay',
     title: 'Project Team Member',
-    memberLabel: 'Member 4',
+    memberLabel: 'Member 3',
     workArea: 'Insights & workflow',
     responsibilities:
       'Explain anomaly questions, tools, GitHub, and future roadmap.',
@@ -362,7 +352,7 @@ export const ANALYTICAL_QUESTIONS = [
 
 export const SLIDE_TRACEABILITY = [
   { slide: 'Slide 1 (footer 01)', topic: 'Title, Project 15, Semester III, Signal terms (Normal • Unusual • Review)', location: 'Header, Hero & Overview' },
-  { slide: 'Slide 2 (footer 02)', topic: '4 Team Members (Vignesh, Santosh, Darshan, Vinay)', location: 'Project Overview' },
+  { slide: 'Slide 2 (footer 02)', topic: 'Project Team Members (Santosh, Darshan, Vinay)', location: 'Project Overview' },
   { slide: 'Slide 3 (footer 02)*', topic: 'The Problem & Our Solution', location: 'Project Overview' },
   { slide: 'Slide 4 (footer 03)', topic: 'Scope (Transactions, Customer Behaviour, Anomalies) & Fraud disclaimer', location: 'Dashboard Banner & Overview' },
   { slide: 'Slide 5 (footer 04)', topic: 'Open-data source (UCI example) & key fields', location: 'Dataset & Schema' },
@@ -386,7 +376,7 @@ export const ASSUMPTIONS = [
   {
     title: 'Team Name-to-Role Order',
     detail:
-      'Slide 2 lists Vignesh (01), Santosh (02), Darshan (03), and Vinay (04). Slide 8 lists Member 1–4 responsibilities without repeating names. This site pairs 01 → Member 1 through 04 → Member 4 in order; confirm if your team swapped any speaking roles.',
+      'Slide 8 lists presentation responsibilities without repeating names. This site displays the listed team members (Santosh, Darshan, and Vinay) with their corresponding Semester III areas; update if your team rearranges speaking roles.',
   },
   {
     title: 'UCI Schema Helper Column',
