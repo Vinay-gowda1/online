@@ -13,12 +13,11 @@ An interactive, responsive web dashboard built from **`Online_Retail_Fraud_Anoma
 
 | # | Name | Role | Semester III Area (Presentation Order)* |
 |---|---|---|---|
-| 01 | **Vignesh** | Project Team Leader | Member 1 — Problem & data sourcing |
-| 02 | **Santosh** | Project Team Member | Member 2 — Data preparation |
-| 03 | **Darshan** | Project Team Member | Member 3 — Exploratory analysis |
-| 04 | **Vinay** | Project Team Member | Member 4 — Insights & workflow |
+| 01 | **Santosh** | Project Team Member | Data preparation |
+| 02 | **Darshan** | Project Team Member | Exploratory analysis |
+| 03 | **Vinay** | Project Team Member | Insights & workflow |
 
-\* Slide 2 lists names 01–04; Slide 8 lists Member 1–4 responsibilities without repeating names. Pairing follows presentation order.
+\* Team member list updated to Santosh, Darshan, and Vinay.
 
 ---
 
@@ -26,7 +25,7 @@ An interactive, responsive web dashboard built from **`Online_Retail_Fraud_Anoma
 
 - **6 Responsive, Accessible Views:**
   1. **Dashboard** — KPI cards, filters, adjustable thresholds, 6 interactive SVG charts, sortable transaction table, plain-language inspection drawer, session review labels, and CSV export.
-  2. **Project Overview** — Problem vs. Solution, 3-pillar scope, 4-member team, and slide-by-slide traceability matrix.
+  2. **Project Overview** — Problem vs. Solution, 3-pillar scope, project team, and slide-by-slide traceability matrix.
   3. **Analysis Workflow** — `Collect → Clean → Explore → Detect → Report`, transparent scoring rules, Python toolchain, and copyable Windows setup commands from Slide 7 (footer 06).
   4. **Dataset & Schema** — Private, browser-only CSV upload with drag-and-drop, column auto-mapping, raw preview, live data quality profile, and field dictionary.
   5. **Findings & Roadmap** — Active dataset observations, Semester III analytical questions & outcomes, and Semester IV–VI roadmap.
