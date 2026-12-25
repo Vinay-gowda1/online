@@ -54,7 +54,7 @@ const PAGE_SIZE = 15;
 
 const VIEW_TITLES = {
   dashboard: ['Interactive Anomaly Dashboard', 'Project 15 • Semester III • Rule-Based & Statistical Review'],
-  overview: ['Project Overview', 'Problem, Solution, Scope & 4-Member Team'],
+  overview: ['Project Overview', 'Problem, Solution, Scope & Project Team'],
   workflow: ['Analysis Workflow & Methods', '5-Stage Pipeline, Python Stack & Transparent Anomaly Rules'],
   dataset: ['Dataset, CSV Upload & Schema', 'Local Browser CSV Analysis & Live Data Quality Profile'],
   findings: ['Findings & Future Roadmap', 'Active Dataset Observations, Outcomes & Sem IV–VI Plan'],
